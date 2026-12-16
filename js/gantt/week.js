@@ -4,6 +4,8 @@
      בטלפון רשימת ימים. גרירה בין ימים משנה תאריך במקור.
    · 16 שבועות: הגאנט הארוך (plan.js) + פסי פרויקטים ומטלות.
    הגאנט לא שומר נתונים משלו — כל פריט מצביע לרשומה בעץ שלו. */
+import { progress, upcomingRuns } from "../checklists/model.js";
+import { openRun, whenText } from "../checklists/checklists.js";
 import { DAY_NAMES, DAY_SHORT, REST_DAY, RUN_DAYS, STRENGTH_DAYS } from "../core/constants.js";
 import { addDays, fromIso, shortDate, todayIso, weekKeyOf } from "../core/dates.js";
 import { registerScreen, showScreen } from "../core/nav.js";
@@ -170,12 +172,29 @@ function renderFocus(occ) {
 }
 
 /* ---------- תצוגת שבוע ---------- */
+/* רשימות קרובות (14 יום) — כרטיס מוצמד מעל הפוקוס, הקשה אחת לרשימה */
+function renderLists() {
+  const box = $("#wk-lists");
+  box.innerHTML = "";
+  for (const r of upcomingRuns()) {
+    const p = progress(r);
+    const b = document.createElement("button");
+    b.className = "card cl-run-card";
+    b.innerHTML = `<div class="cl-run-head"><span class="cl-run-name">${escapeHtml(r.icon || "🎒")} ${escapeHtml(r.name)}</span>
+      <span class="cl-when">${whenText(r)}</span><span class="cl-count">${p.done}/${p.total}</span></div>` +
+      `<div class="cl-bar"><i style="width:${p.total ? Math.round((p.done / p.total) * 100) : 0}%"></i></div>`;
+    b.addEventListener("click", () => openRun(r.id));
+    box.appendChild(b);
+  }
+}
+
 function renderWeek() {
   const from = weekKey, to = addDays(weekKey, 6);
   const today = todayIso();
   $("#wk-label").textContent = `${shortDate(from)} – ${shortDate(to)}` + (from === weekKeyOf(new Date()) ? " · השבוע" : "");
   const occ = taskOccurrences(from, to);
   renderFocus(occ.filter((o) => !isRoutine(o.proj)));
+  renderLists();
   const occAt = (date, routine) => occ.filter((o) => o.date === date && isRoutine(o.proj) === routine)
     .sort((a, b) => (b.overdue ? 1 : 0) - (a.overdue ? 1 : 0));
   const itemsFor = (lane, date) => lane.items ? lane.items(date) : occAt(date, lane.id === "routine").map(taskChip);

@@ -198,6 +198,7 @@
     </div>
 
     <div id="wk-view">
+      <div id="wk-lists" class="wk-lists"></div>
       <div id="wk-focus" class="card wk-focus"></div>
       <div id="wk-grid"></div>
       <p class="footnote">הקשה על פריט = עריכה במקור · גרירה (בטלפון: לחיצה ארוכה) = העברה ליום אחר · הקשה על ○ = בוצע · הקשה על משבצת ריקה = הוספה · פריט חלש = מופע עתידי של מטלה חוזרת.</p>
@@ -364,6 +365,17 @@
       <div id="proj-lists"></div>
     </div>
     <p class="footnote">"מוקפא" = החלטה מודעת לא לעשות את זה עכשיו — לא כישלון.</p>
+  </section>
+
+  <!-- ===== עץ 3: רשימות (צ'קליסטים) ===== -->
+  <section id="screen-checklists" class="screen hidden">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1 id="cl-title">רשימות</h1>
+        <div id="cl-subtitle" class="subtitle"></div>
+      </div>
+    </header>
+    <div id="cl-body"></div>
   </section>
 
   <!-- ===== הגדרות ===== -->
@@ -719,6 +731,10 @@
       <label>🔔 התראות ביומן גוגל</label>
       <div id="task-rem"></div>
     </div>
+    <div id="task-cl-wrap" class="row gap" style="align-items:flex-end;">
+      <label class="grow">🎒 רשימה מצורפת<select id="task-cl"></select></label>
+      <button id="task-cl-open" type="button" class="btn small ghost hidden">פתח</button>
+    </div>
     <div class="row gap" style="margin-top:12px;">
       <button id="task-save" class="btn primary grow">שמור</button>
       <button id="task-delete" class="btn ghost danger hidden">🗑️</button>
@@ -741,6 +757,44 @@
     <div class="row gap" style="margin-top:8px;">
       <button id="bulk-save" class="btn primary grow">הוסף</button>
       <button id="bulk-cancel" class="btn ghost">ביטול</button>
+    </div>
+  </div>
+</div>
+
+<!-- מודאל רשימה כטקסט (תבנית חדשה / עריכה / העתקה-הדבקה) -->
+<div id="cl-text-modal" class="modal hidden">
+  <div class="modal-box">
+    <h2 id="cl-text-title">רשימה</h2>
+    <div id="cl-name-row" class="row gap">
+      <label class="grow">שם<input id="cl-name" type="text" placeholder="מילואים / טיסה / קמפינג"></label>
+      <label style="width:70px">אייקון<input id="cl-icon" type="text" value="🎒"></label>
+    </div>
+    <p class="hint"><b># קטגוריה</b> · <b>- פריט | הערה</b> · <b>@בוקר</b> בסוף קטגוריה = דברים לבוקר של היציאה. אפשר להעתיק ל-Claude, לבקש שינוי ולהדביק חזרה.</p>
+    <textarea id="cl-text" rows="14" dir="rtl" placeholder="# צבא&#10;- נשק&#10;- מחסנית&#10;# לפני היציאה @בוקר&#10;- קפה"></textarea>
+    <div id="cl-diff" class="hint"></div>
+    <label id="cl-also-tpl-row" class="row check hidden"><input id="cl-also-tpl" type="checkbox"> לשמור את השינוי גם בתבנית (לפעמים הבאות)</label>
+    <div class="row gap" style="margin-top:12px;">
+      <button id="cl-text-save" class="btn primary grow">שמור</button>
+      <button id="cl-copy" class="btn ghost">📋 העתק</button>
+      <button id="cl-text-delete" class="btn ghost danger hidden">🗑️</button>
+      <button id="cl-text-cancel" class="btn ghost">ביטול</button>
+    </div>
+  </div>
+</div>
+
+<!-- מודאל יציאה: מתי -->
+<div id="cl-start-modal" class="modal hidden">
+  <div class="modal-box">
+    <h2 id="cl-start-title">יציאה חדשה</h2>
+    <p class="hint">עם תאריך — נוצרת מטלה שמופיעה בשבוע, בגאנט וביומן (עם ההתראות הרגילות של מטלה). בלי תאריך — סתם רשימה פתוחה.</p>
+    <div class="row gap">
+      <label class="grow">תאריך<input id="cl-start-date" type="date"></label>
+      <label class="grow">שעה (לא חובה)<input id="cl-start-time" type="time"></label>
+    </div>
+    <label id="cl-start-proj-row">שייך לפרויקט<select id="cl-start-proj"></select></label>
+    <div class="row gap" style="margin-top:12px;">
+      <button id="cl-start-save" class="btn primary grow">יאללה</button>
+      <button id="cl-start-cancel" class="btn ghost">ביטול</button>
     </div>
   </div>
 </div>

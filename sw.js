@@ -1,8 +1,10 @@
-const CACHE = "edan-tracker-v47";
+const CACHE = "edan-tracker-v48";
 const ASSETS = [
   "./",
   "./index.html",
   "./style.css",
+  "./js/checklists/checklists.js",
+  "./js/checklists/model.js",
   "./js/core/constants.js",
   "./js/core/dates.js",
   "./js/core/defaults.js",

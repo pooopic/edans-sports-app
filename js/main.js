@@ -16,6 +16,7 @@ import "./fitness/workout.js";
 import "./fitness/runbuilder.js";
 import "./fitness/progress.js";
 import "./projects/projects.js";
+import "./checklists/checklists.js";
 import "./gantt/plan.js";
 import "./gantt/week.js";
 import { initNav } from "./core/nav.js";

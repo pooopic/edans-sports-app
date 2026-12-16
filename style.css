@@ -895,3 +895,35 @@ details.proj-section > summary { cursor: pointer; }
 .rem-row input[type="number"] { width: 70px; flex: none; }
 .rem-row input[type="time"] { width: 110px; flex: none; }
 .rem-row .hint { margin: 0; white-space: nowrap; }
+
+/* ---- עץ 3: רשימות (צ'קליסטים) ---- */
+.cl-run-card { display: block; width: 100%; text-align: start; color: inherit; font: inherit; cursor: pointer; padding: 12px 14px; margin-bottom: 8px; }
+.cl-run-card.done { opacity: 0.6; }
+.cl-run-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.cl-run-name { font-weight: 700; flex: 1; min-width: 0; }
+.cl-when { font-size: 0.8rem; color: var(--muted); }
+.cl-count { font-size: 0.85rem; color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 700; }
+.cl-bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin-top: 8px; }
+.cl-bar > i { display: block; height: 100%; background: var(--accent); border-radius: 3px; transition: width 0.2s; }
+.cl-tpl-head { margin: 16px 0 8px; }
+.cl-tpl-card { padding: 12px 14px; margin-bottom: 8px; }
+.cl-tpl-actions { margin-top: 10px; }
+.cl-example { background: var(--card2); border-radius: 8px; padding: 8px 10px; margin: 8px 0; font-size: 0.85rem; white-space: pre-wrap; direction: rtl; }
+.cl-toolbar { flex-wrap: wrap; }
+.cl-phases { display: flex; gap: 6px; margin: 12px 0 4px; overflow-x: auto; }
+.cl-cat summary { cursor: pointer; }
+.cl-items { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.cl-item { color: var(--text); font-size: 1rem; font-weight: 400; margin: 0; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 12px; border-top: 1px solid var(--line); cursor: pointer; }
+.cl-item:first-child { border-top: none; }
+.cl-item:active { background: var(--card2); }
+.cl-item input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--accent); flex: none; margin: 0; }
+.cl-txt { flex: 1; min-width: 0; }
+.cl-note { font-size: 0.78rem; color: var(--muted); }
+.cl-item.checked .cl-txt { color: var(--muted); text-decoration: line-through; }
+.cl-add { padding: 6px 10px; border-top: 1px solid var(--line); }
+.cl-add input { width: 100%; }
+.cl-foot { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+.task-cl { font-size: 0.72rem; color: var(--accent); background: var(--card2); border: none; border-radius: 6px; padding: 1px 6px; cursor: pointer; }
+.wk-lists { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.wk-lists .cl-run-card { flex: 1 1 220px; margin: 0; padding: 10px 12px; }
+#cl-text { width: 100%; font-family: inherit; }

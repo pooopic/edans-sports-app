@@ -7,7 +7,7 @@ import { $, $$ } from "./ui.js";
 export const TREES = [
   { id: "fitness", icon: "🏋️", label: "כושר", screens: [["workout", "אימונים"], ["progress", "התקדמות"]] },
   { id: "nutrition", icon: "🍽️", label: "תזונה", screens: [["menu", "תפריט"], ["food", "מזון וארוחות"], ["shopping", "קניות"]] },
-  { id: "projects", icon: "📁", label: "פרויקטים", screens: [["projects", "פרויקטים"]] },
+  { id: "projects", icon: "📁", label: "פרויקטים", screens: [["projects", "פרויקטים"], ["checklists", "רשימות"]] },
   { id: "gantt", icon: "🗓️", label: "גאנט", screens: [["plan", "גאנט"]] },
 ];
 const SETTINGS = "settings";

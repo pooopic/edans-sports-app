@@ -1,4 +1,5 @@
 "use strict";
+import { ensureChecklists } from "../checklists/model.js";
 import { ensureProjects } from "../projects/model.js";
 import { PULLUP_TYPES, RUN_DAYS, SLOT_KEYS, SLOT_LABELS, STRENGTH_DAYS } from "./constants.js";
 import { addDays, fromIso, iso, weekKeyOf } from "./dates.js";
@@ -486,3 +487,6 @@ if (state.seedV < 12) {
 
 /* עץ 3: פרויקטים ומטלות — מבנה ריק + "שוטף" (לא דורס נתונים קיימים) */
 ensureProjects();
+
+/* עץ 3: רשימות (צ'קליסטים) — מבנה ריק בלבד. אין רשימות ברירת מחדל בקוד (הריפו ציבורי) */
+ensureChecklists();

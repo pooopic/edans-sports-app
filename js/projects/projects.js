@@ -13,6 +13,8 @@ import {
   deleteTask, dueLabel, isRoutine, openTasksSorted, projectById, repeatLabel, saveProject,
   saveTask, tasksOf, toggleTaskDone,
 } from "./model.js";
+import { progress, pruneOrphanRuns, runOfTask, startRun, templates } from "../checklists/model.js";
+import { openRun } from "../checklists/checklists.js";
 
 /* ---------- שורת מטלה (משותפת למסך ולמודאל הפרויקט) ---------- */
 function taskRow(task, onChange) {
@@ -35,6 +37,18 @@ function taskRow(task, onChange) {
     (rep ? `<span class="task-rep">🔁 ${rep}</span>` : "");
   body.addEventListener("click", () => openTaskEditor(task.id, task.projectId, onChange));
   row.append(cb, body);
+  // מטלה עם רשימה מצורפת: תג התקדמות, הקשה פותחת את הרשימה
+  const run = runOfTask(task);
+  if (run) {
+    const p = progress(run);
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "task-cl";
+    b.textContent = `${run.icon || "🎒"} ${p.done}/${p.total}`;
+    b.title = "פתיחת הרשימה";
+    b.addEventListener("click", () => openRun(run.id));
+    row.appendChild(b);
+  }
   return row;
 }
 
@@ -193,6 +207,7 @@ $("#proj-delete").addEventListener("click", () => {
   const n = tasksOf(editingProjectId).length;
   if (!confirm(`למחוק את "${p.name}"${n ? ` ואת ${n} המטלות שלו` : ""}? (אפשר גם לסמן "ירד" ולשמור היסטוריה)`)) return;
   deleteProject(editingProjectId);
+  pruneOrphanRuns();
   $("#proj-modal").classList.add("hidden");
   renderProjects();
   if (projectOnSaved) projectOnSaved();
@@ -249,8 +264,27 @@ export function openTaskEditor(taskId, projectId, onSaved, defaultDate) {
   $("#task-repeat-unit").value = rep ? rep.unit : "week";
   syncRepeatBox();
   $("#task-delete").classList.toggle("hidden", !t);
+  fillTaskChecklist(t);
   $("#task-modal").classList.remove("hidden");
   $("#task-title").focus();
+}
+/* רשימה מצורפת: אם כבר יש — מציגים אותה וכפתור "פתח". אחרת — בחירת תבנית שתצורף בשמירה */
+function fillTaskChecklist(t) {
+  const sel = $("#task-cl");
+  const run = runOfTask(t);
+  sel.innerHTML = "";
+  sel.disabled = !!run;
+  $("#task-cl-open").classList.toggle("hidden", !run);
+  // מטלה חוזרת: לא מצרפים רשימה (הרשימה היא לפעם אחת, והמטלה קופצת קדימה בכל ✓)
+  $("#task-cl-wrap").classList.toggle("hidden", !run && (!templates().length || !!(t && t.repeat)));
+  if (run) {
+    const p = progress(run);
+    sel.innerHTML = `<option>${escapeHtml((run.icon || "🎒") + " " + run.name)} · ${p.done}/${p.total}</option>`;
+    $("#task-cl-open").onclick = () => { $("#task-modal").classList.add("hidden"); openRun(run.id); };
+    return;
+  }
+  sel.innerHTML = '<option value="">— בלי —</option>' +
+    templates().map((x) => `<option value="${x.id}">${escapeHtml((x.icon || "🎒") + " " + x.name)}</option>`).join("");
 }
 function syncRepeatBox() {
   const on = $("#task-repeat-on").checked;
@@ -263,6 +297,7 @@ $("#task-cancel").addEventListener("click", () => $("#task-modal").classList.add
 $("#task-delete").addEventListener("click", () => {
   if (!confirm("למחוק את המטלה?")) return;
   deleteTask(editingTaskId);
+  pruneOrphanRuns();
   $("#task-modal").classList.add("hidden");
   if (taskOnSaved) taskOnSaved();
 });
@@ -284,6 +319,12 @@ $("#task-save").addEventListener("click", () => {
       ? { every: Math.max(1, parseInt($("#task-repeat-every").value, 10) || 1), unit: $("#task-repeat-unit").value }
       : null,
   });
+  // צירוף רשימה מתבנית (רק אם עוד אין): עותק חדש שמחובר למטלה, והמטלה קובעת את התאריך
+  const tplId = !$("#task-cl").disabled && !repeatOn && $("#task-cl").value;
+  if (tplId) {
+    const saved = editingTaskId ? state.tasks.find((x) => x.id === editingTaskId) : state.tasks[state.tasks.length - 1];
+    if (saved) startRun(tplId, { taskId: saved.id });
+  }
   $("#task-modal").classList.add("hidden");
   if (taskOnSaved) taskOnSaved();
 });
